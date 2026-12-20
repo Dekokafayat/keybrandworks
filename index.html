@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kafayat Adedeko, Key Brandworks</title>
+<meta name="claude:search" content="Searchable AI video portfolio for Kafayat Adedeko of Key Brandworks. Visitors type what they sell, see matching video ads, open them full screen and send a brief. Deep blue, sky blue and tangerine, with a reel of the work in the hero that jumps to the closest match as you type.">
+<meta name="description" content="AI video ads written, made and edited by Kafayat Adedeko at Key Brandworks. Search by what you sell, then send a brief.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light;--deep:#0B2A5B;--sky:#8CC4FF;--tang:#FF6B2C;--white:#fff;--pad:clamp(18px,4.5vw,64px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--deep);font:500 17px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2{margin:0;font-weight:900;font-stretch:72%;line-height:.94;letter-spacing:-.01em;word-spacing:.07em;text-wrap:balance}
+p{margin:0}a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--tang);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:0;border-radius:99px;background:var(--deep);color:#fff;font-weight:750;text-decoration:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.intro{position:fixed;inset:0;z-index:50;background:#8CC4FB;overflow:hidden;cursor:pointer;transition:opacity .6s,visibility .6s}
+.intro video{position:absolute;left:50%;top:50%;height:min(150vh,200vw);width:auto;transform:translate(-50%,-50%)}
+.intro.gone{opacity:0;visibility:hidden;pointer-events:none}
+.intro button{position:absolute;right:var(--pad);bottom:24px;min-height:44px;padding:0 20px;border:2px solid var(--deep);border-radius:99px;background:none;color:var(--deep);font-weight:750}
+</style>
+<div class="intro gone" id="intro" aria-hidden="true"><video id="iv" src="logo.mp4" muted playsinline preload="auto"></video><button type="button" tabindex="-1">Skip</button></div>
+
+<style>
+.hero{position:relative;background:var(--deep);color:#fff;min-height:min(100svh,900px);display:flex;flex-direction:column;overflow:hidden}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px var(--pad);position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;text-decoration:none;font-size:18px}
+nav a:last-child{min-height:44px;display:flex;align-items:center;font-weight:700;text-underline-offset:5px}
+.ask{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:40px clamp(32px,6vw,110px);padding:12px var(--pad) 64px;width:min(100%,1440px);margin:0 auto}
+.copy{display:flex;flex-direction:column;gap:26px}
+h1{font-size:clamp(64px,10vw,164px);max-width:6.2em}
+.find{display:flex;align-items:center;gap:12px;width:min(100%,640px);background:#fff;color:var(--deep);border-radius:99px;padding:7px 7px 7px 26px}
+.find:focus-within{box-shadow:0 0 0 5px var(--tang)}
+.find input{flex:1;border:0;background:none;outline:0;font-size:21px;font-weight:650;height:54px;padding:0}
+.find input::placeholder{color:#5b7199;opacity:1}
+.find input::-webkit-search-cancel-button{display:none}
+.find button{flex:none;border:0;background:var(--tang);color:var(--deep);font-weight:800;height:54px;padding:0 24px;border-radius:99px}
+.who{max-width:34em;font-size:18px;color:#dbeaff}
+.who b{color:#fff}
+.reel{position:relative;width:clamp(250px,23vw,330px);aspect-ratio:9/16;border:0;padding:0;background:none;margin-right:clamp(0px,2vw,40px)}
+.reel::before,.reel::after{content:"";position:absolute;inset:0;border-radius:24px;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.reel::before{background:var(--sky);transform:rotate(-8deg) translate(-16%,3%)}
+.reel::after{background:var(--tang);transform:rotate(6deg) translate(13%,2%)}
+.reel:hover::before{transform:rotate(-11deg) translate(-21%,3%)}.reel:hover::after{transform:rotate(9deg) translate(18%,2%)}
+.frame{position:absolute;inset:0;z-index:1;border-radius:24px;overflow:hidden;background:#061a3b;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.frame img.on{opacity:1}
+.tag{position:absolute;z-index:2;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:12px;background:rgba(11,42,91,.88);color:#fff;border-radius:16px;padding:10px 14px 10px 10px;text-align:left;font-size:14px;line-height:1.25}
+.tag i{flex:none;width:42px;height:42px;border-radius:50%;background:var(--tang);display:grid;place-items:center}
+.tag i::after{content:"";border:solid transparent;border-width:7px 0 7px 12px;border-left-color:var(--deep);margin-left:3px}
+.tag b{display:block;font-size:17px;font-weight:800}
+@media(max-width:860px){
+ .hero{min-height:0}
+ .ask{grid-template-columns:1fr;padding-bottom:44px;gap:34px}
+ .reel{order:-1;width:min(40vw,168px);justify-self:center;margin:6px 0 0}
+ .reel::before,.reel::after,.frame{border-radius:16px}
+ .tag{left:7px;right:7px;bottom:7px;padding:6px;gap:8px;border-radius:11px;font-size:11px}.tag i{width:30px;height:30px}.tag i::after{border-width:5px 0 5px 9px}.tag b{font-size:13px}
+ h1{font-size:clamp(60px,19vw,104px)}
+ .find{padding-left:20px}.find input{font-size:18px}.find button{padding:0 18px}
+ .who{font-size:17px}
+ .copy{gap:20px}
+}
+</style>
+<header class="hero" id="top">
+  <nav><a class="brand" href="#top"><svg width="38" height="38" aria-hidden="true"><use href="#mark"/></svg>Key Brandworks</a><a href="#brief">Send a brief</a></nav>
+  <div class="ask">
+   <div class="copy">
+    <h1>What do you sell?</h1>
+    <form class="find" id="find" role="search"><input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="Search videos by brand, product or industry" placeholder="sleep gummies"><button>Show me</button></form>
+    <p class="who"><b>I’m Kafayat Adedeko, and I run Key Brandworks.</b> I write, make and edit AI video ads. Type in your product and I’ll show you the closest thing I’ve made.</p>
+   </div>
+   <button class="reel" id="reel" aria-label="Play this video"><span class="frame" id="frame"></span><span class="tag"><i></i><span><b id="rb"></b><span id="rt"></span></span></span></button>
+  </div>
+</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="400 119 302 290"><circle cx="545" cy="264" r="142" fill="#8CC4FF"/><circle cx="545" cy="264" r="99" fill="#fff"/><circle cx="542" cy="281" r="51" fill="#0B2A5B"/><path d="M446 264a99 99 0 0 1 198 0z" fill="#FF6B2C"/><rect x="431" y="255" width="228" height="29" fill="#8CC4FF"/><path d="M638 284H701V329H619A99 99 0 0 0 642 284Z" fill="#0B2A5B"/></symbol></svg>
+
+<style>
+.work{background:var(--sky);padding:clamp(48px,7vw,96px) var(--pad)}
+.in{width:min(100%,1312px);margin:0 auto}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 32px;margin-bottom:32px}
+h2{font-size:clamp(46px,6.4vw,92px)}
+.clear{border:0;background:none;padding:0;min-height:44px;font-weight:750;text-decoration:underline;text-underline-offset:5px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:30px 18px}
+.card{display:flex;flex-direction:column;border:0;background:none;padding:0;text-align:left;gap:12px}
+.pic{display:block;position:relative;overflow:hidden;border-radius:18px;aspect-ratio:9/15;background:var(--deep)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.035)}
+.pic i{position:absolute;left:12px;bottom:12px;width:46px;height:46px;border-radius:50%;background:var(--tang);display:grid;place-items:center}
+.pic i::after{content:"";border:solid transparent;border-width:8px 0 8px 13px;border-left-color:var(--deep);margin-left:4px}
+.wide{grid-column:span 2}.wide .pic{aspect-ratio:auto;flex:1;min-height:min(62vw,400px)}.wide img{object-position:32% 50%}
+.cap b{display:block;font-size:21px;font-weight:850;line-height:1.2}
+.cap{font-size:16px;line-height:1.4;display:block;min-height:68px}
+.yours .pic{background:var(--tang);padding:18px;display:flex;align-items:end;font-size:clamp(34px,3.6vw,54px);font-weight:900;font-stretch:72%;line-height:.95}
+.none{background:var(--tang);border-radius:24px;padding:clamp(28px,5vw,64px);display:grid;gap:22px;justify-items:start;overflow-wrap:anywhere}
+.none h2{font-size:clamp(42px,6vw,86px)}
+@media(max-width:960px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.cap b{font-size:18px}.cap{font-size:15px}.pic{border-radius:14px}.wide .cap{min-height:0}}
+</style>
+<main>
+<section class="work" id="work"><div class="in">
+  <div class="head"><h2 id="said" aria-live="polite">The work</h2><button class="clear" id="clear" hidden>Show everything</button></div>
+  <div class="grid" id="grid"></div>
+  <div class="none" id="none" hidden><h2 id="nonet"></h2><p>Send it over and I’ll work out how to make people watch it.</p><button class="btn" id="first">Send me the brief</button></div>
+</div></section>
+
+<style>
+.also{background:var(--deep);color:#fff;padding:clamp(52px,7vw,96px) var(--pad)}
+.also .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:28px clamp(32px,6vw,96px);align-items:start}
+.also h2{font-size:clamp(40px,5vw,72px);color:var(--sky)}
+.also .in>div>p{margin-top:20px;font-size:18px;color:#dbeaff;max-width:26em}
+.also ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.also li{background:#13386f;border-radius:18px;padding:22px 20px 24px;display:grid;gap:8px;align-content:start}
+.also li b{font-size:22px;font-weight:850;font-stretch:85%}
+.also li span{font-size:16px;line-height:1.45;color:#dbeaff}
+.also li::before{content:"";width:28px;height:6px;border-radius:3px;background:var(--tang)}
+@media(max-width:960px){.also .in{grid-template-columns:1fr}}
+@media(max-width:620px){.also ul{grid-template-columns:1fr}}
+</style>
+<section class="also" id="also"><div class="in">
+  <div><h2>Not after a video?</h2><p>The thinking behind the ads is the same thinking behind everything else I do: who’s watching, why they’d stop, and what gets them to buy.</p></div>
+  <ul>
+   <li><b>Copywriting</b><span>Ad copy, product pages, emails and captions that sound like your brand and sell like it too.</span></li>
+   <li><b>Motion graphics</b><span>Animated logos, product explainers and the little moves that make a static post worth stopping for.</span></li>
+   <li><b>Design</b><span>Static ads, carousels and social kits that match your videos, so the whole campaign looks like one brand.</span></li>
+  </ul>
+</div></section>
+<style>
+.brief{background:var(--tang);padding:clamp(56px,8vw,120px) var(--pad)}
+.brief .in{display:grid;grid-template-columns:1.05fr 1fr;gap:40px clamp(32px,6vw,96px);align-items:start}
+.brief h2{font-size:clamp(56px,8.2vw,124px)}
+.brief .in>div p{margin-top:24px;font-size:20px;max-width:27em}
+#form{display:grid;gap:18px}
+#form label{font-weight:750;display:grid;gap:7px}
+#form input,#form textarea{border:0;border-radius:14px;background:#fff;padding:14px 16px;font-weight:500;font-size:17px;width:100%;min-height:54px}
+#form :focus-visible{outline-color:var(--deep)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#form .btn{justify-content:center;min-height:58px;font-size:19px}
+#msg{font-weight:650}
+footer{background:var(--deep);color:#fff;padding:28px var(--pad);display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer a{overflow-wrap:anywhere}
+@media(max-width:860px){.brief .in{grid-template-columns:1fr}}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+</style>
+<section class="brief" id="brief"><div class="in">
+  <div><h2>Send me your most boring product.</h2><p>I’ll make an interesting ad for it. Tell me what it is and what you want people to do after watching.<span class="cp"> Fill this in, copy it, and email it to <b>keybrandworks@gmail.com</b>.</span></p></div>
+  <form id="form">
+    <label for="product">What do you sell?<input id="product" name="product" required></label>
+    <label for="goal">What should the video do for you?<textarea id="goal" name="goal" rows="4" required></textarea></label>
+    <div class="two"><label for="name">Your name<input id="name" name="name" autocomplete="name" required></label><label for="email">Your email<input id="email" name="email" type="email" autocomplete="email" required></label></div>
+    <button class="btn" id="send">Copy my brief</button>
+    <p id="msg" role="status"></p>
+  </form>
+</div></section>
+</main>
+<footer><a class="brand" href="#top"><svg width="34" height="34" aria-hidden="true"><use href="#mark"/></svg>Key Brandworks</a><a href="mailto:keybrandworks@gmail.com">keybrandworks@gmail.com</a></footer>
+
+<style>
+dialog{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:var(--deep);color:#fff}
+.play{height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,400px);gap:clamp(20px,4vw,64px);padding:24px var(--pad);align-items:center;width:min(100%,1440px);margin:0 auto}
+.stage{height:calc(100dvh - 48px);display:grid;place-items:center}
+.stage>div{position:relative;max-width:100%;max-height:100%;height:100%;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#061a3b}
+.stage>div.l{height:auto;width:100%;aspect-ratio:16/9}
+.stage img,.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.stage a{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;text-decoration:none;color:#fff;font-weight:800;font-size:18px;background:linear-gradient(transparent 40%,rgba(6,26,59,.75))}
+.stage a i{width:92px;height:92px;border-radius:50%;background:var(--tang);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .2s}
+.stage a:hover i{transform:scale(1.08)}
+.stage a i::after{content:"";border:solid transparent;border-width:16px 0 16px 26px;border-left-color:var(--deep);margin-left:7px}
+.info{display:grid;gap:18px;justify-items:start}
+.info h2{font-size:clamp(40px,4.6vw,68px)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row button{min-height:48px;padding:0 20px;border-radius:99px;border:2px solid var(--sky);background:none;color:#fff;font-weight:700}
+.info .btn{background:var(--tang);color:var(--deep)}
+@media(max-width:760px){.play{grid-template-columns:1fr;align-content:start;height:auto;padding-block:16px 32px}.stage{height:64dvh}.info{gap:14px}}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><div class="play"><div class="stage"><div id="stage"></div></div>
+<div class="info"><h2 id="dt"></h2><p id="dd"></p><button class="btn" id="like">Make me one like this</button><div class="row"><button id="prev">Previous</button><button id="next">Next</button><button id="close">Close</button></div></div></div></dialog>
+
+<script>
+{
+// Paste each YouTube video ID between the quotes in `yt` and that video plays on the page.
+const V=[
+ {id:'midnight',yt:'_SZgfbOEVyQ',b:'Sleep or Die',t:'The Midnight Meeting',d:'Seven versions of one woman hold a meeting in her head. She’d like to sleep.',k:'sleep strip strips patch insomnia bedtime night overthinking anxiety stress mind mental wellness wellbeing health sleep aid rest tired fatigue drug free pill natural sleeptech funny comedy humour humor story storytelling narrative dtc d2c ecommerce online store shop shopify direct consumer startup brand founder'},
+ {id:'wherever',yt:'E5ieBni5mXk',b:'Wherever',t:'Wherever',d:'A waterproof, machine-washable sneaker that keeps moving.',k:'shoe sneaker trainer kicks footwear boot running walking waterproof washable rain weather unisex fashion apparel clothing streetwear style lifestyle sport athletic activewear outdoor movement music product dtc d2c ecommerce online store shop shopify direct consumer startup brand founder'},
+ {id:'oraimo',wide:1,yt:'CzzpbzJdg34',b:'Oraimo SpaceBuds',t:'She Nodded',d:'Noise-cancelling earbuds, sold with a story.',k:'earbud earphone headphone airpods audio music sound podcast tech technology gadget electronics accessory phone mobile noise cancelling anc wireless bluetooth story storytelling narrative retail africa nigeria dtc d2c ecommerce online store shop shopify direct consumer startup brand founder'},
+ {id:'tucked',yt:'EUQqa8_33j4',b:'Tucked',t:'Tucked',d:'Megan, mom of two, on what bad sleep was doing to her patience.',k:'sleep gummy gummies vitamin supplement nutraceutical melatonin magnesium sleep aid wellness wellbeing health nutrition mom mum mother parent parenting kid child family motherhood ugc creator influencer testimonial talkinghead facetocamera review dtc d2c ecommerce online store shop shopify direct consumer startup brand founder'},
+ {id:'bethy',yt:'Ap6LW1fOZTM',b:'Bethy Organic',t:'Bethy Organic',d:'A creator-style ad for natural hair and British weather.',k:'hair haircare natural curly curls coily afro kinky 4c textured scalp wash day shampoo conditioner beauty organic skincare cosmetic self care personal care british uk weather rain travel airport ugc creator influencer selfie testimonial dtc d2c ecommerce online store shop shopify direct consumer startup brand founder'},
+ {id:'buzz',yt:'co9H6V6OHTA',b:'Buzz Jewelry',t:'Buzz Jewelry',d:'She’s going to show everyone that ring, so choose it well.',k:'jewelry jewellery engagement ring diamond wedding bride bridal proposal luxury premium gold silver accessory fashion gift love romance dtc d2c ecommerce online store shop shopify direct consumer startup brand founder'},
+ {id:'pingpong',yt:'_bXLkSrRNlo',b:'CogniRep Strategies',t:'Ping Pong',d:'Business, played like a match point.',k:'business b2b corporate strategy consulting consultancy agency service professional company sport table tennis competition'},
+ {id:'jet',yt:'_Il8Q57aeyg',b:'An idea for jewellery brands',t:'The Jet Door',d:'What a pair of earrings looks like at altitude.',k:'jewelry jewellery earring fashion sunglasses eyewear luxury premium travel plane aviation style accessory concept idea social media instagram tiktok reels dtc d2c ecommerce online store shop shopify direct consumer startup brand founder'},
+ {id:'prettier',yt:'UqTOP2LM204',b:'Short film',t:'You’d Be Prettier If',d:'He keeps comparing her to other women. Then she stops listening.',k:'film short movie drama relationship couple dating love romance story storytelling narrative entertainment series episode youtube channel cinematic character'},
+ {id:'cognirep',yt:'1qDwVP6MvJU',b:'CogniRep Strategies',t:'The Handshake',d:'The moment everyone in the room agrees.',k:'business b2b corporate strategy consulting consultancy service professional company meeting deal office boardroom handshake partnership'}
+];
+// On claude.ai the page can't embed YouTube or send forms; on its own web address (GitHub Pages) it can
+const LIVE=location.protocol==='https:'&&!/claude|anthropic/i.test(location.hostname);
+const EMAIL='keybrandworks@gmail.com',$=i=>document.getElementById(i),q=$('q');
+const norm=s=>s.toLowerCase().replace(/[’']/g,'').replace(/\be[\s-]?commerce\b/g,'ecommerce').replace(/\bdirect[\s-]to[\s-]consumer\b/g,'dtc').replace(/\bd2c\b/g,'dtc').replace(/[^a-z0-9]+/g,' ').trim();
+const stem=w=>w.length>3?w.replace(/(ies|y)$/,'i').replace(/s$/,''):w;
+const STOP=new Set('i we sell selling a an the and or for of my our your to in with some brand brands product products video videos make ad ads advert adverts commercial commercials ai company'.split(' '));
+const idx=V.map(v=>norm([v.b,v.t,v.k].join(' ')).split(' ').map(stem));
+let cur=0,shown=V.map((_,i)=>i);
+const card=(v,i)=>`<button class="card${v.wide?' wide':''}" data-i="${i}"><span class="pic"><img src="img/${v.id}.jpg" alt="" ${i>3?'loading="lazy"':''}><i></i></span><span class="cap"><b>${v.b}</b>${v.d}</span></button>`;
+function search(raw){
+ const said=raw.trim(),ws=norm(raw).split(' ').filter(w=>w&&!STOP.has(w)).map(stem);
+ let list=V.map((_,i)=>i);
+ if(ws.length){
+  const sc=idx.map(ks=>ws.filter(w=>ks.some(k=>w.length<3?k===w:k.startsWith(w)||(k.length>3&&w.startsWith(k)))).length),m=Math.max(...sc);
+  list=m?list.filter(i=>sc[i]===m):[];
+ }
+ const on=ws.length>0,no=on&&!list.length;
+ shown=list;
+ $('grid').innerHTML=list.map(i=>card(V[i],i)).join('')+(on?'':'<button class="card yours" data-yours><span class="pic">Your product goes here.</span><span class="cap"><b>You, next</b>Send me the brief.</span></button>');
+ $('grid').hidden=no;$('none').hidden=!no;$('clear').hidden=!on;$('said').hidden=no;
+ $('said').textContent=on?`${said}? ${list.length===1?'Here’s one.':`Here are ${list.length}.`}`:'The work';
+ $('nonet').textContent=`Nobody’s sent me ${said} yet. Go first.`;
+}
+const go=id=>$(id).scrollIntoView();
+function brief(p){if(p)$('product').value=p;go('brief');setTimeout(()=>$(p?'goal':'product').focus({preventScroll:true}),500)}
+// hero reel: cycles through the work, and jumps to the best match while someone types
+const frame=$('frame');frame.innerHTML=V.map(v=>`<img src="img/${v.id}.jpg" alt="">`).join('');
+const rimg=[...frame.children];let ri=0,rk=0;
+function reel(i){ri=i;rimg.forEach((m,j)=>m.classList.toggle('on',j===i));$('rb').textContent=V[i].b;$('rt').textContent=V[i].t===V[i].b?'Watch it':V[i].t}
+setInterval(()=>{if(q.value.trim()||document.hidden)return;rk=(rk+1)%V.length;reel(rk)},3200);
+$('reel').onclick=()=>open(ri);
+q.addEventListener('input',()=>{search(q.value);if(shown.length)reel(shown[0])});
+$('find').addEventListener('submit',e=>{e.preventDefault();search(q.value);q.blur();go('work')});
+$('clear').onclick=()=>{q.value='';search('')};
+$('first').onclick=()=>brief(q.value.trim());
+$('grid').onclick=e=>{const c=e.target.closest('.card');if(!c)return;'yours'in c.dataset?brief(''):open(+c.dataset.i)};
+// placeholder suggestions
+const eg=['sleep gummies','hair products','sneakers','engagement rings','earbuds','cement'];let n=0;
+setInterval(()=>{if(!q.value&&document.activeElement!==q)q.placeholder=eg[n=(n+1)%eg.length]},2400);
+// player
+const dlg=$('dlg');
+function open(i){
+ cur=i;const v=V[i],s=$('stage');s.className=v.wide?'l':'';
+ const url=v.wide?`https://www.youtube.com/watch?v=${v.yt}`:`https://youtube.com/shorts/${v.yt}`;
+ s.innerHTML=LIVE?`<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&rel=0&playsinline=1" title="${v.t}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`:`<img src="img/${v.id}.jpg" alt=""><a href="${url}" target="_blank" rel="noopener"><i></i>Play the video</a>`;
+ $('dt').textContent=v.t;$('dd').textContent=(v.b===v.t?'':v.b+'. ')+v.d;
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+}
+const step=d=>open(shown[(shown.indexOf(cur)+d+shown.length)%shown.length]);
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('close').onclick=()=>dlg.close();
+dlg.addEventListener('close',()=>$('stage').innerHTML='');
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+$('like').onclick=()=>{const v=V[cur];dlg.close();if(!$('goal').value)$('goal').value=`I liked “${v.t}”. I want something like it that `;brief('');};
+// brief form: emailed through formsubmit.co on the live site; on claude.ai it copies the brief to paste into an email
+if(LIVE){$('send').textContent='Send the brief';document.querySelector('.cp').remove()}
+function copyBrief(d,m,why){
+ const text=`What I sell: ${d.product}\n\nWhat the video should do: ${d.goal}\n\n${d.name}\n${d.email}`;
+ navigator.clipboard.writeText(text).then(()=>m.textContent=why+'Your brief is copied. Paste it into an email to '+EMAIL+'. ',()=>m.textContent=why+'Email your brief to '+EMAIL+'. ').then(()=>{
+  const a=document.createElement('a');a.textContent='Open my email app';
+  a.href=`mailto:${EMAIL}?subject=${encodeURIComponent('New brief: '+d.product)}&body=${encodeURIComponent(text)}`;m.append(a)});
+}
+$('form').addEventListener('submit',async e=>{
+ e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),m=$('msg'),b=$('send');m.textContent='';
+ if(!LIVE)return copyBrief(d,m,'');
+ b.disabled=true;b.textContent='Sending';
+ try{
+  const r=await fetch('https://formsubmit.co/ajax/'+EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...d,_subject:'New brief: '+d.product,_template:'table'})});
+  const j=await r.json();if(!r.ok||String(j.success)!=='true')throw 0;
+  e.target.reset();m.textContent='Got it. I’ll reply by email.';
+ }catch{copyBrief(d,m,'That didn’t send. ')}
+ b.disabled=false;b.textContent='Send the brief';
+});
+search('');reel(0);
+// logo intro: plays once per visit, any tap skips it
+{const it=$('intro'),iv=$('iv');let seen=false;try{seen=sessionStorage.getItem('kbIntro')==='1'}catch{}
+ const done=()=>{it.classList.add('gone');document.documentElement.style.overflow='';try{sessionStorage.setItem('kbIntro','1')}catch{}};
+ if(!seen&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  it.classList.remove('gone');document.documentElement.style.overflow='hidden';
+  iv.play().catch(done);iv.addEventListener('ended',()=>setTimeout(done,350));it.addEventListener('click',done);setTimeout(done,8000);
+ }}
+}
+</script>
+</body>
+</html>
