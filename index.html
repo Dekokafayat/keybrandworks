@@ -24,12 +24,17 @@ button{cursor:pointer}
 </head>
 <body>
 <style>
-.intro{position:fixed;inset:0;z-index:50;background:#8CC4FB;overflow:hidden;cursor:pointer;transition:opacity .6s,visibility .6s}
-.intro video{position:absolute;left:50%;top:50%;height:min(150vh,200vw);width:auto;transform:translate(-50%,-50%)}
+.intro{position:fixed;inset:0;z-index:50;background:#8CC4FB;overflow:hidden;cursor:pointer;transition:opacity .6s,visibility .6s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,20px);padding:24px 0 80px}
+.lw{width:min(92vw,620px,calc((100dvh - 280px)*1.15));aspect-ratio:1.15;overflow:hidden;flex:none}
+.intro video{display:block;width:100%;margin-top:-46.2%}
+.intro .hi{width:min(90vw,640px);text-align:center;color:var(--deep);display:grid;gap:6px;animation:hi .8s .9s both}
+.intro .hi b{font-weight:900;font-stretch:72%;font-size:clamp(34px,4.4vw,56px);line-height:1}
+.intro .hi span{font-size:clamp(16px,1.5vw,20px);font-weight:600}
+@keyframes hi{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .intro.gone{opacity:0;visibility:hidden;pointer-events:none}
 .intro button{position:absolute;right:var(--pad);bottom:24px;min-height:44px;padding:0 20px;border:2px solid var(--deep);border-radius:99px;background:none;color:var(--deep);font-weight:750}
 </style>
-<div class="intro gone" id="intro" aria-hidden="true"><video id="iv" src="logo.mp4" muted playsinline preload="auto"></video><button type="button" tabindex="-1">Skip</button></div>
+<div class="intro gone" id="intro" aria-hidden="true"><div class="lw"><video id="iv" src="logo.mp4" muted playsinline preload="auto"></video></div><div class="hi"><b>Welcome to Key Brandworks.</b><span>AI video ads, written, made and edited to sell.</span></div><button type="button" tabindex="-1">Skip</button></div>
 
 <style>
 .hero{position:relative;background:var(--deep);color:#fff;min-height:min(100svh,900px);display:flex;flex-direction:column;overflow:hidden}
