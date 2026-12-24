@@ -272,7 +272,7 @@ function open(i){
  const url=v.wide?`https://www.youtube.com/watch?v=${v.yt}`:`https://youtube.com/shorts/${v.yt}`;
  s.innerHTML=v.mp4&&!(LIVE&&v.yt)?`<video src="${v.mp4}" poster="img/${v.id}.jpg" controls autoplay playsinline preload="metadata"></video>`:LIVE?`<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1&rel=0&playsinline=1" title="${v.t}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`:`<img src="img/${v.id}.jpg" alt=""><a href="${url}" target="_blank" rel="noopener"><i></i>Play the video</a>`;
  $('dt').textContent=v.t;const dd=$('dd'),n=v.n;dd.innerHTML='<b></b><span></span>';dd.firstChild.textContent=v.b===v.t?'':v.b;dd.lastChild.textContent=n?n.s:v.d;
- $('ds').hidden=!v.st;$('dsh').textContent='Static ads for '+v.b;$('dst').innerHTML=v.st?Array.from({length:v.st},(_,j)=>`<a href="img/${v.id}-${v.sp||'s'}${j+1}.jpg" target="_blank" rel="noopener"><img src="img/${v.id}-${v.sp||'s'}${j+1}.jpg" alt="${v.b} static ad ${j+1}" loading="lazy"></a>`).join(''):'';
+ $('ds').hidden=!v.st;$('dsh').textContent='Static ads for '+v.b.replace(' (spec ad)','');$('dst').innerHTML=v.st?Array.from({length:v.st},(_,j)=>`<a href="img/${v.id}-${v.sp||'s'}${j+1}.jpg" target="_blank" rel="noopener"><img src="img/${v.id}-${v.sp||'s'}${j+1}.jpg" alt="${v.b} static ad ${j+1}" loading="lazy"></a>`).join(''):'';
  $('dm').hidden=!n;$('dm').open=false;$('dx').innerHTML=n?[['The problem',n.p],['The idea',n.i],[n.wl||'Why it works',n.w]].map(([h,t])=>`<p><b>${h}</b>${t}</p>`).join(''):'';
  if(!dlg.open)dlg.showModal();dlg.scrollTop=0;$('sharemsg').textContent='';$('share').textContent='Copy link';
  try{history.replaceState(null,'','#'+v.h)}catch{}
